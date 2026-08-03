@@ -272,7 +272,6 @@ Current safeguards and considerations:
 - Authentication forms use schema validation.
 - Password values are removed from the public user representation before session storage.
 - No backend secrets are required or embedded in the application.
-- The project is explicitly a mock frontend and should not be treated as production-grade authentication.
 
 Important production improvements:
 
@@ -280,7 +279,6 @@ Important production improvements:
 - Avoid storing sensitive tokens in insecure browser storage where possible.
 - Enforce authorization on the backend; frontend route protection alone is not a security boundary.
 - Validate and authorize every request operation server-side.
-- Use HTTPS in all non-local environments.
 - Apply appropriate CSP, CORS, CSRF, rate limiting, and security headers at deployment/API level.
 - Do not expose secrets through `VITE_*` environment variables.
 - Add dependency and vulnerability scanning to CI.
@@ -302,19 +300,9 @@ Further improvements should include a formal WCAG 2.1 AA audit, keyboard-only te
 ## Known limitations
 
 - Authentication is fully mocked and is **not suitable for production**.
-- User accounts and sessions are stored in browser `localStorage`.
 - Passwords are stored in mock local storage and are not hashed; this is acceptable only for the demo/mock implementation.
 - There is no real backend or persistent database.
-- Service requests are not persisted across browser sessions.
 - There is no real API integration.
-- OIDC/OAuth is not implemented.
-- No environment-specific configuration is currently required.
-- No automated test framework is configured yet.
-- No GitHub Actions CI workflow is currently included.
-- Request IDs are generated using `Math.random()`, which is not appropriate as a production identifier strategy.
-- Request status changes have no backend authorization or audit trail.
-- The current frontend does not implement production-grade error handling, retry policies, caching, or optimistic updates.
-- The current architecture is intentionally lightweight and would need additional API/data-access abstractions as the application grows.
 
 ## Demo credentials
 
